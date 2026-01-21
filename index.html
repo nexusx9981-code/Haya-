@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For My Haya ❤️</title>
+    <title>Locked For Haya ❤️</title>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style>
         body { 
@@ -11,6 +11,7 @@
             background: #ffdee9; background-image: linear-gradient(0deg, #ffdee9 0%, #b5fffc 100%);
             font-family: 'Poppins', sans-serif; overflow: hidden; 
         }
+        #main-content { display: none; }
         #card { 
             background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px);
             padding: 30px; border-radius: 25px; box-shadow: 0 10px 30px rgba(255, 77, 109, 0.3); 
@@ -19,38 +20,67 @@
         h1 { color: #ff4d6d; font-size: 1.5rem; margin-bottom: 10px; }
         p { font-size: 1.05rem; color: #444; line-height: 1.5; min-height: 120px; display: flex; align-items: center; justify-content: center; }
         .next-btn { font-size: 2.2rem; background: none; border: none; cursor: pointer; transition: transform 0.2s; }
-        .next-btn:active { transform: scale(0.8); }
+        .heart-bg { position: absolute; color: rgba(255, 77, 109, 0.5); animation: floatUp 6s infinite ease-in; bottom: -10%; z-index: 1; }
+        @keyframes floatUp { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
         .btn-container { margin-top: 20px; display: flex; justify-content: space-around; align-items: center; height: 80px; position: relative; }
         #yesBtn { background: #ff4d6d; color: white; padding: 10px 25px; border-radius: 50px; border: none; font-weight: bold; cursor: pointer; }
         #noBtn { background: #888; color: white; padding: 10px 25px; border-radius: 50px; border: none; position: absolute; cursor: pointer; transition: 0.2s; }
-        .heart-bg { position: absolute; color: rgba(255, 77, 109, 0.5); animation: floatUp 6s infinite ease-in; bottom: -10%; z-index: 1; }
-        @keyframes floatUp { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
     </style>
 </head>
 <body>
 
-    <div id="card">
-        <div id="content">
-            <h1 id="title">Listen, Haya! ✨</h1> 
-            <p id="text">Muze tumse kuch kehna hai sunogi kya? 👉🏻👈🏻🥺</p>
-            <div id="btnArea">
-                <button class="next-btn" onclick="changePage()">👀</button>
+    <div id="main-content">
+        <div id="card">
+            <div id="content">
+                <h1 id="title">Listen, Haya! ✨</h1> 
+                <p id="text">Muze tumse kuch kehna hai sunogi kya? 👉🏻👈🏻🥺</p>
+                <div id="btnArea">
+                    <button class="next-btn" onclick="changePage()">👀</button>
+                </div>
             </div>
         </div>
     </div>
 
     <script>
-        // Floating hearts logic
-        setInterval(() => {
-            const heart = document.createElement('div');
-            heart.className = 'heart-bg';
-            heart.innerHTML = Math.random() > 0.5 ? '💗' : '💖';
-            heart.style.left = Math.random() * 100 + 'vw';
-            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
-            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
-            document.body.appendChild(heart);
-            setTimeout(() => heart.remove(), 6000);
-        }, 400);
+        // --- NEW PASSWORD: Loveuhaya ---
+        async function checkPassword() {
+            const { value: password } = await Swal.fire({
+                title: 'Enter Password 🔒',
+                text: 'Yeh toh sirf Haya ke liye hai! 😉',
+                input: 'password',
+                inputPlaceholder: 'Password yahan likho...',
+                allowOutsideClick: false,
+                confirmButtonColor: '#ff4d6d',
+                confirmButtonText: 'Unlock ❤️'
+            });
+
+            if (password === 'Loveuhaya') { 
+                document.getElementById('main-content').style.display = 'flex';
+                startHearts();
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Galat Password!',
+                    text: 'Aap Haya nahi ho! 😂',
+                    confirmButtonText: 'Try Again'
+                }).then(() => checkPassword());
+            }
+        }
+
+        window.onload = checkPassword;
+
+        function startHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart-bg';
+                heart.innerHTML = Math.random() > 0.5 ? '💗' : '💖';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+                heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 6000);
+            }, 400);
+        }
 
         const pages = [
             { title: "Yaad Aati Hai... ky kru😭", text: "Uk Aaj wapas yaad aane lagi 😭 tum nhi rehti tb itna bura lgta itna ki explanation ny h... tumare bina bhut akela feel hotaa hai🥺❤️‍🩹" },
@@ -64,11 +94,9 @@
         ];
 
         let currentPage = 0;
-
         function changePage() {
             const titleElement = document.getElementById('title');
             const textElement = document.getElementById('text');
-
             if (currentPage < pages.length) {
                 titleElement.innerText = pages[currentPage].title;
                 textElement.innerText = pages[currentPage].text;
@@ -95,27 +123,12 @@
             noBtn.style.position = 'fixed';
             noBtn.style.left = x + 'px';
             noBtn.style.top = y + 'px';
-            
-            // Yahan humne alert ki jagah SweetAlert use kiya hai
-            Swal.fire({
-                title: 'Arey Haya! 😂',
-                text: 'Galat button daba rahi ho! Sirf Yes dabao!',
-                icon: 'warning',
-                confirmButtonText: 'Theek hai 🙄',
-                confirmButtonColor: '#ff4d6d'
-            });
+            Swal.fire({ title: 'Arey Haya! 😂', text: 'Galat button daba rahi ho! Sirf Yes dabao!', icon: 'warning', confirmButtonText: 'Theek hai 🙄', confirmButtonColor: '#ff4d6d' });
         }
 
         function sayYes() {
             document.getElementById('content').innerHTML = "<h1>Yayyy! Haya My baby ❤️</h1><p>I am the luckiest person in the world 😭<br><br>Ab jaldi se screenshot bhej do!</p>";
-            // Ek extra khushi wala pop-up
-            Swal.fire({
-                title: 'Love You Haya! ❤️',
-                text: 'Tumne haan bol diya! 😭💖',
-                icon: 'success',
-                showConfirmButton: false,
-                timer: 3000
-            });
+            Swal.fire({ title: 'Love You Haya! ❤️', text: 'Tumne haan bol diya! 😭💖', icon: 'success', showConfirmButton: false, timer: 3000 });
         }
     </script>
 </body>
