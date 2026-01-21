@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Haya ❤️</title>
+    <style>
+        body { 
+            margin: 0; height: 100vh; display: flex; align-items: center; justify-content: center; 
+            background: #ffdee9; background-image: linear-gradient(0deg, #ffdee9 0%, #b5fffc 100%);
+            font-family: 'Poppins', sans-serif; overflow: hidden; 
+        }
+        #card { 
+            background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px);
+            padding: 30px; border-radius: 25px; box-shadow: 0 10px 30px rgba(255, 77, 109, 0.3); 
+            width: 85%; max-width: 380px; text-align: center; border: 1.5px solid #fff; z-index: 10;
+        }
+        h1 { color: #ff4d6d; font-size: 1.5rem; margin-bottom: 10px; }
+        p { font-size: 1.05rem; color: #444; line-height: 1.5; min-height: 120px; display: flex; align-items: center; justify-content: center; }
+        .next-btn { font-size: 2.2rem; background: none; border: none; cursor: pointer; transition: transform 0.2s; }
+        .next-btn:active { transform: scale(0.8); }
+        .btn-container { margin-top: 20px; display: flex; justify-content: space-around; align-items: center; height: 80px; position: relative; }
+        #yesBtn { background: #ff4d6d; color: white; padding: 10px 25px; border-radius: 50px; border: none; font-weight: bold; cursor: pointer; }
+        #noBtn { background: #888; color: white; padding: 10px 25px; border-radius: 50px; border: none; position: absolute; cursor: pointer; }
+        .heart-bg { position: absolute; color: rgba(255, 77, 109, 0.5); animation: floatUp 6s infinite ease-in; bottom: -10%; z-index: 1; }
+        @keyframes floatUp { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div id="card">
+        <div id="content">
+            <h1 id="title">Listen, Haya! ✨</h1> 
+            <p id="text">Muze tumse kuch kehna hai sunogi kya? 👉🏻👈🏻🥺</p>
+            <div id="btnArea">
+                <button class="next-btn" onclick="changePage()">👀</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Floating hearts logic
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.className = 'heart-bg';
+            heart.innerHTML = Math.random() > 0.5 ? '💗' : '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }, 400);
+
+        const pages = [
+            { title: "Yaad Aati Hai... ky kru😭", text: "Uk Aaj wapas yaad aane lagi 😭 tum nhi rehti tb itna bura lgta itna ki explanation ny h... tumare bina bhut akela feel hotaa hai🥺❤️‍🩹" },
+            { title: "Sirf Tum 🧿", text: "Tumari adat si h muze or pta ny kyu raat me free hota hu to bas tumhi dikhti ho... tumare alwa mujhe koi khas dost ny chaiye itni pyari ho tum😭💗" },
+            { title: "Kaise Samjhau? 🕊️", text: "Idk how mujhe pyar ny hotaa but tumse itna pyar ho gyaaa ki khud ko kese smjhauuu ki itna pyar ny krte😭🕊️💗 pr tum itni pyari ho me kese batau tumare bina sab bakwas lgtaaa..." },
+            { title: "Pareshan? 🥺🫶🏻", text: "Kabhi kabhi muze lgta h ki me bhut pareshan sa krta hu tumhe and phir khud hi dur chala jata hu but muze se phir raha nhi jata, face pr smile ny rehti tumse baat nhi hoti to😭😭😭" },
+            { title: "Blush... 😭😭", text: "Tumara name sunkr tumare baare me soch kr sharam aati h bhut gndi or blush aata... tum mere name se bulati to blush sa aa jata.. tum nhi smjh payogi Haya 😭❤️‍🩹" },
+            { title: "My Special Haya 💖", text: "Baki ladkiyan rich, stylish ya classy hoti hongi pr tum sabse alag ho, you are the best one... tumara name hi itna unique h, tum apne name ki tarah hi ho 😭🫶🏻 sabse alag!" },
+            { title: "A Dream... 😭💗", text: "Jab tumne lovee you bolaa esa lga ek dream mujhe mil gya... jab tum mere saath hasti ho to esa lgtaaa hum bhut sahi mile h ek dum perfect 😭💗" },
+            { title: "Sirf tum Chaiye 🥺💕", text: "Mujhe Haya hi chaiye anyhow... tumare jesi larki mujhe ny milegi kabhi or tumare jesi koi hogi bhi ny. I love youuuu Haya….so much my loveee😭🫶🏻" }
+        ];
+
+        let currentPage = 0;
+
+        function changePage() {
+            const titleElement = document.getElementById('title');
+            const textElement = document.getElementById('text');
+
+            if (currentPage < pages.length) {
+                titleElement.innerText = pages[currentPage].title;
+                textElement.innerText = pages[currentPage].text;
+                currentPage++;
+            } else {
+                showProposal();
+            }
+        }
+
+        function showProposal() {
+            document.getElementById('title').innerText = "Ab Ek Last Baat... 🥺🧿";
+            document.getElementById('text').innerText = "Haya, kya tum hamesha ke liye meri banogi? 😓";
+            document.getElementById('btnArea').innerHTML = `
+                <div class="btn-container">
+                    <button id="yesBtn" onclick="sayYes()">Yes ❤️</button>
+                    <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()">No</button>
+                </div>`;
+        }
+
+        function moveNo() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 120);
+            const y = Math.random() * (window.innerHeight - 120);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            setTimeout(() => { alert("Arey Haya! Galat button 😂 Sirf Yes dabsao!"); }, 100);
+        }
+
+        function sayYes() {
+            document.getElementById('content').innerHTML = "<h1>Yayyy! Haya My baby ❤️</h1><p>I am the luckiest person in the world 😭<br><br>Ab jaldi se screenshot bhej do!</p>";
+        }
+    </script>
+</body>
+</html>
